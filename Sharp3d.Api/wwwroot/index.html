@@ -1,0 +1,59 @@
+<!doctype html>
+<!-- 🏌️⛳ Vector Golf™ 3D - Next-Gen Immersive Browser Experience powered by Sharp3d 🚀 -->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vector Golf™ 3D</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="vector-golf.css">
+    <!-- 📦 World-class libraries, vendored locally for blazingly fast offline-first loading 🚀 -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "./lib/three/three.module.min.js",
+            "three/addons/": "./lib/three/addons/",
+            "canvas-confetti": "./lib/canvas-confetti/confetti.module.js"
+        }
+    }
+    </script>
+</head>
+<body>
+    <canvas id="scene"></canvas>
+
+    <header class="hud hud-top">
+        <h1>🏌️ Vector Golf™ <span class="badge">3D</span> <span class="badge ai">AI-Powered 🤖</span></h1>
+        <nav>🎮 <strong>Vector Golf™</strong> · <a href="bot-blaster.html">Bot Blaster 3000™ 🔫</a> · <a href="viewer.html">Sharp3d Core Viewer 🧊</a></nav>
+        <p id="motivation" class="motivation">💡 Loading inspiration…</p>
+    </header>
+
+    <aside class="hud panel">
+        <div class="stats">
+            <div><span class="label">Strokes</span><span id="strokes">0</span></div>
+            <div><span class="label">Last distance</span><span id="distance">–</span></div>
+            <div><span class="label">Synergy</span><span id="synergy">100</span></div>
+        </div>
+        <p id="temperature" class="temperature">⛳ Aim your shot!</p>
+
+        <label>X <output id="xOut">5</output><input id="x" type="range" min="0" max="9" value="5"></label>
+        <label>Y <output id="yOut">5</output><input id="y" type="range" min="0" max="9" value="5"></label>
+        <label>Z <output id="zOut">5</output><input id="z" type="range" min="0" max="9" value="5"></label>
+
+        <div class="buttons">
+            <button id="swing" class="primary">🏌️ SWING!</button>
+            <button id="newGame">🔄 New round</button>
+        </div>
+        <p id="caddie" class="caddie">🤖 Your AI caddie is warming up…</p>
+        <p class="hint">Drag to orbit 🌀 · scroll to zoom 🔍 · or use the arrow keys, W/S and Enter ⌨️</p>
+    </aside>
+
+    <div id="winBanner" class="win hidden">
+        <h2>🏆 HOLE! 🏆</h2>
+        <p id="winText"></p>
+        <button id="playAgain" class="primary">⛳ Play again</button>
+    </div>
+
+    <script type="module" src="vector-golf.js"></script>
+</body>
+</html>

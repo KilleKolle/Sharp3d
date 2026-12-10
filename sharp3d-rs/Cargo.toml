@@ -1,0 +1,18 @@
+# 🦀🚀 sharp3d-rs: the blazingly fast, memory-safe, fearlessly concurrent Rust core of Sharp3d
+# Phase 1 of the Rust rewrite requested in issue #1 ("Rewrite in Rust to make it BETTER!!!")
+[package]
+name = "sharp3d-rs"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "🦀 Blazingly fast vector maths for Sharp3d, now with 100% more Rust"
+
+[lib]
+# 🔗 cdylib so the C# API can call into Rust through P/Invoke (zero-cost interop™)
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+# ⚡ Maximum performance settings for maximum blazingness
+opt-level = 3
+lto = true
+codegen-units = 1

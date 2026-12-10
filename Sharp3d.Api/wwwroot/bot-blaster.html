@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- 🤖🔫 Bot Blaster 3000™ - Next-Gen AAA Browser Shooter powered by the Sharp3d API 🚀 -->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <title>Bot Blaster 3000™</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="bot-blaster.css">
+    <!-- 📦 World-class libraries, vendored locally for blazingly fast offline-first loading 🚀 -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "./lib/three/three.module.min.js",
+            "canvas-confetti": "./lib/canvas-confetti/confetti.module.js"
+        }
+    }
+    </script>
+</head>
+<body>
+    <canvas id="scene"></canvas>
+    <div id="crosshair" class="crosshair"></div>
+    <div id="damage" class="damage"></div>
+
+    <header class="hud top">
+        <div>
+            <h1>🤖🔫 Bot Blaster 3000™ <span class="badge">AAA</span></h1>
+            <nav>🎮 <a href="./">Vector Golf™</a> · <strong>Bot Blaster 3000™</strong> · <a href="viewer.html">Sharp3d Core Viewer 🧊</a></nav>
+        </div>
+        <div class="stats">
+            <div><span class="label">Score</span><span id="score">0</span></div>
+            <div><span class="label">Wave</span><span id="wave">1</span></div>
+            <div><span class="label">Combo</span><span id="combo">x1</span></div>
+        </div>
+    </header>
+
+    <div class="hud health">
+        <span class="label">❤️ Integrity</span>
+        <div class="bar"><div id="healthFill" class="fill"></div></div>
+    </div>
+
+    <p id="chatter" class="hud chatter"></p>
+    <div id="waveBanner" class="wave-banner hidden"></div>
+
+    <div id="startScreen" class="overlay">
+        <h2>🤖 THE BOTS ARE COMING 🤖</h2>
+        <p>Hordes of AI-generated NPC bots are marching on the Sharp3d codebase. Only you can stop them.</p>
+        <p class="muted">🖱️ Aim with the mouse and click to shoot · 📱 tap the bots to shoot</p>
+        <button id="startButton" class="primary">🔫 START BLASTING</button>
+    </div>
+
+    <div id="gameOver" class="overlay hidden">
+        <h2>💀 GAME OVER 💀</h2>
+        <p id="finalStats"></p>
+        <form id="scoreForm">
+            <input id="playerName" maxlength="20" placeholder="Your legendary name" required>
+            <button class="primary" type="submit">🏆 Submit to global leaderboard</button>
+        </form>
+        <p id="aiCommentary" class="muted"></p>
+        <ol id="leaderboard" class="leaderboard"></ol>
+        <button id="restartButton">🔄 Play again</button>
+    </div>
+
+    <script type="module" src="bot-blaster.js"></script>
+</body>
+</html>

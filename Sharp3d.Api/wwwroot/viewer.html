@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- 🧊 Sharp3d Core Viewer - every pixel on this page is rendered server-side by the genuine Sharp3d C# core 💯 -->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sharp3d Core Viewer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+    <header>
+        <h1>🧊 Sharp3d Core Viewer <span class="badge">LIVE</span> <span class="badge csharp">100% C# core</span></h1>
+        <nav>🎮 <a href="./">Vector Golf™</a> · <a href="bot-blaster.html">Bot Blaster 3000™</a> · <strong>Sharp3d Core Viewer</strong></nav>
+        <p class="tagline">Every frame is rendered on the server by the real Sharp3d engine (Vector3, Mesh, DepthBuffer, FrameBuffer) and streamed to your browser over REST. 🚀</p>
+    </header>
+
+    <main>
+        <div id="stage" class="stage">
+            <canvas id="pixels"></canvas>
+            <pre id="ascii" class="ascii hidden"></pre>
+        </div>
+
+        <aside class="panel">
+            <label>🧊 Mesh <select id="preset"></select></label>
+            <label>📐 Resolution
+                <select id="resolution">
+                    <option value="64x40">64 × 40 (retro)</option>
+                    <option value="128x80" selected>128 × 80</option>
+                    <option value="256x160">256 × 160 (4K-ready)</option>
+                </select>
+            </label>
+            <label>🖼️ Output
+                <select id="mode">
+                    <option value="pixels" selected>FrameBuffer pixels</option>
+                    <option value="ascii">ASCII art (Printer style)</option>
+                </select>
+            </label>
+            <label class="check"><input id="spin" type="checkbox" checked> 🌀 Auto-spin</label>
+            <div class="stats">
+                <div><span class="label">Server FPS</span><span id="fps">–</span></div>
+                <div><span class="label">Edges</span><span id="edges">–</span></div>
+                <div><span class="label">Pixels lit</span><span id="lit">–</span></div>
+            </div>
+            <p class="hint">Drag the frame to rotate 👆</p>
+        </aside>
+    </main>
+
+    <script type="module" src="viewer.js"></script>
+</body>
+</html>
